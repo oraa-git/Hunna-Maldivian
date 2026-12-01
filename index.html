@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการเดินทาง จันทบุรี - ระยอง - เกาะแสมสาร (5 - 7 ธ.ค. 2569)</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & COASTAL SUNSET / OCEAN PALETTE (STRICTLY NO GREEN)
+           ========================================================================== */
+        :root {
+            --coral-50: #fdf2f0;
+            --coral-100: #fbe3df;
+            --coral-200: #f7c9c2;
+            --coral-400: #eb8373;
+            --coral-500: #E86A58;
+            --coral-600: #d4513f;
+
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
+            --amber-200: #fde68a;
+            --amber-400: #fbbf24;
+            --amber-500: #F59E0B;
+            --amber-600: #d97706;
+
+            --ocean-50: #f0f9ff;
+            --ocean-100: #e0f2fe;
+            --ocean-200: #bae6fd;
+            --ocean-500: #0ea5e9;
+            --ocean-600: #0284C7;
+            --ocean-700: #0369a1;
+
+            --navy-700: #334155;
+            --navy-800: #1E293B;
+            --navy-900: #0f172a;
+            --navy-950: #080d1a;
+
+            --sand-50: #FAF7F2;
+            --sand-100: #f3ede3;
+            --sand-200: #e6dccb;
+
+            --white: #ffffff;
+            --text-main: #1E293B;
+            --text-muted: #475569;
+
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Sukhumvit Set", "Thonburi", "Sarabun", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--sand-50);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==========================================================================
+           2. HERO BANNER & LIVE PROGRESS BAR
+           ========================================================================== */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 55%, var(--coral-600) 100%);
+            color: var(--white);
+            overflow: hidden;
+            padding: 28px 0 32px;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            mix-blend-mode: luminosity;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(8, 13, 26, 0.92) 0%, rgba(30, 41, 59, 0.78) 60%, rgba(232, 106, 88, 0.48) 100%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--amber-100);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+            box-shadow: 0 4px 14px rgba(232, 106, 88, 0.35);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-copy-main:hover {
+            opacity: 0.94;
+        }
+
+        .btn-copy-main:active {
+            transform: scale(0.97);
+        }
+
+        .btn-reset-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.15s ease;
+        }
+
+        .btn-reset-top:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .hero-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--coral-200);
+            margin-bottom: 4px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            font-size: 0.88rem;
+            color: var(--amber-100);
+            margin-bottom: 20px;
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Progress Card */
+        .progress-card {
+            background: rgba(8, 13, 26, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            padding: 15px 18px;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 0.9rem;
+        }
+
+        .progress-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            color: var(--amber-50);
+        }
+
+        .progress-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-count {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .progress-percent {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--coral-200);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 11px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--coral-500), var(--amber-500), var(--ocean-500));
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ==========================================================================
+           3. STICKY NAVIGATION TABS
+           ========================================================================== */
+        .tabs-nav {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(250, 247, 242, 0.97);
+            border-bottom: 1px solid var(--sand-200);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .tabs-scroll {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 15px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--navy-800);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--sand-200);
+        }
+
+        .tab-btn.active {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+            box-shadow: 0 4px 12px rgba(232, 106, 88, 0.28);
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTENT, DAY SECTIONS & TIMELINE CARDS
+           ========================================================================== */
+        .main-content {
+            flex: 1;
+            padding: 26px 0 48px;
+        }
+
+        .day-section {
+            margin-bottom: 36px;
+            animation: fadeSlideUp 0.3s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .day-header-card {
+            background: var(--white);
+            border: 1px solid var(--sand-200);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .day-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .day-badge {
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--white);
+        }
+
+        .badge-day1 { background: var(--coral-500); }
+        .badge-day2 { background: var(--amber-500); }
+        .badge-day3 { background: var(--ocean-600); }
+
+        .day-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+
+        .day-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn-day-route {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+            background: var(--ocean-600);
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-day-route:hover {
+            background: var(--ocean-700);
+        }
+
+        .btn-day-route:active {
+            transform: scale(0.97);
+        }
+
+        /* Timeline Wrapper */
+        .timeline-list {
+            position: relative;
+            padding-left: 34px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .timeline-list::before {
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 24px;
+            width: 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--coral-400), var(--amber-400), var(--ocean-500));
+        }
+
+        .timeline-row {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: -34px;
+            top: 22px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2.5px solid var(--coral-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            z-index: 2;
+            transition: all 0.2s ease;
+        }
+
+        .timeline-node:hover {
+            transform: scale(1.1);
+            border-color: var(--coral-600);
+        }
+
+        .timeline-node.checked {
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+            border-color: var(--coral-500);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(232, 106, 88, 0.4);
+        }
+
+        /* Activity Card */
+        .activity-card {
+            width: 100%;
+            background: var(--white);
+            border: 1px solid var(--sand-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .activity-card {
+                flex-direction: row;
+            }
+        }
+
+        .activity-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--coral-200);
+        }
+
+        .activity-card.is-done {
+            background: #fffaf8;
+            border-color: var(--coral-200);
+        }
+
+        /* Photo Media Box with Gradient & SVG Fallback */
+        .card-media {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .card-media {
+                width: 220px;
+                height: auto;
+                min-height: 185px;
+            }
+        }
+
+        .grad-coral-sunset { background: linear-gradient(135deg, var(--coral-600), var(--amber-500)); }
+        .grad-ocean-navy { background: linear-gradient(135deg, var(--navy-900), var(--ocean-600)); }
+        .grad-ocean-coral { background: linear-gradient(135deg, var(--ocean-700), var(--coral-500)); }
+        .grad-navy-amber { background: linear-gradient(135deg, var(--navy-800), var(--amber-600)); }
+
+        .card-media img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease, filter 0.3s ease;
+        }
+
+        .activity-card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .activity-card.is-done .card-media img {
+            filter: grayscale(40%) opacity(0.85);
+        }
+
+        .media-fallback-banner {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .card-body {
+            flex: 1;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-meta-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .time-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--coral-600);
+            background: var(--coral-50);
+            border: 1px solid var(--coral-100);
+        }
+
+        .cat-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .cat-travel { background: #f1f5f9; color: var(--navy-800); border: 1px solid #e2e8f0; }
+        .cat-activity { background: var(--amber-50); color: var(--amber-600); border: 1px solid var(--amber-200); }
+        .cat-food { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+        .cat-cafe { background: var(--coral-50); color: var(--coral-600); border: 1px solid var(--coral-200); }
+        .cat-hotel { background: var(--ocean-50); color: var(--ocean-700); border: 1px solid var(--ocean-200); }
+        .cat-concert { background: #fdf4ff; color: #86198f; border: 1px solid #f5d0fe; }
+
+        .activity-title {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .activity-title:hover {
+            color: var(--coral-600);
+        }
+
+        .activity-card.is-done .activity-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .activity-desc {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .booking-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ocean-700);
+            background: var(--ocean-50);
+            border: 1px solid var(--ocean-200);
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--sand-100);
+        }
+
+        .checkin-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkin-label.is-checked {
+            color: var(--coral-600);
+        }
+
+        .checkin-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--coral-500);
+            cursor: pointer;
+        }
+
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--amber-100);
+            background: var(--navy-800);
+            transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-maps:hover {
+            background: var(--coral-500);
+            color: var(--white);
+        }
+
+        .btn-maps:active {
+            transform: scale(0.97);
+        }
+
+        /* ==========================================================================
+           5. CHECKLIST & PERSONAL NOTES SECTION
+           ========================================================================== */
+        .prep-section {
+            margin-top: 12px;
+            animation: fadeSlideUp 0.3s ease-out;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--sand-200);
+        }
+
+        .section-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(232, 106, 88, 0.25);
+        }
+
+        .section-heading h2 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--navy-900);
+        }
+
+        .section-heading p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .panel-card {
+            background: var(--white);
+            border: 1px solid var(--sand-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .checklist-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .checklist-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--sand-50);
+            border: 1px solid var(--sand-200);
+            transition: all 0.2s ease;
+        }
+
+        .checklist-row.is-checked {
+            background: var(--coral-50);
+            border-color: var(--coral-200);
+        }
+
+        .checklist-row label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--navy-900);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checklist-row.is-checked label span {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .checklist-row input[type="checkbox"] {
+            margin-top: 3px;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--coral-500);
+            flex-shrink: 0;
+        }
+
+        .btn-del-chk {
+            padding: 6px;
+            border-radius: 8px;
+            color: #94a3b8;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-del-chk:hover {
+            color: var(--coral-600);
+            background: var(--coral-100);
+        }
+
+        .add-chk-form {
+            display: flex;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--sand-100);
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--sand-200);
+            background: var(--sand-50);
+            font-size: 0.9rem;
+            color: var(--navy-900);
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .input-field:focus {
+            background: var(--white);
+            border-color: var(--coral-500);
+        }
+
+        .btn-add-chk {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+            box-shadow: 0 3px 10px rgba(232, 106, 88, 0.25);
+        }
+
+        .notes-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .notes-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .notes-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-copy-booking {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--white);
+            background: var(--ocean-600);
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-copy-booking:hover {
+            background: var(--ocean-700);
+        }
+
+        .btn-copy-booking:active {
+            transform: scale(0.97);
+        }
+
+        .notes-status {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ocean-600);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 135px;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--sand-200);
+            background: var(--sand-50);
+            font-size: 0.9rem;
+            color: var(--navy-900);
+            line-height: 1.65;
+            resize: vertical;
+            outline: none;
+        }
+
+        .notes-textarea:focus {
+            background: var(--white);
+            border-color: var(--ocean-600);
+        }
+
+        /* ==========================================================================
+           6. MODAL & TOAST NOTIFICATION
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(8, 13, 26, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 390px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--sand-200);
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-modal-cancel {
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--sand-100);
+        }
+
+        .btn-modal-confirm {
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--coral-500), var(--amber-500));
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            background: var(--navy-900);
+            color: var(--amber-50);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeSlideUp 0.25s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-900);
+            color: #94a3b8;
+            padding: 24px 0;
+            font-size: 0.82rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .footer-brand {
+            color: var(--amber-100);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-wrap"></div>
+
+    <!-- Custom Reset Confirmation Modal -->
+    <div id="reset-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 class="modal-title">รีเซ็ตข้อมูลทั้งหมดใช่ไหม?</h3>
+            <p class="modal-desc">การติ๊กเช็กอินและรายการที่แก้ไขจะถูกล้างกลับเป็นค่าเริ่มต้นของทริป (รวมเลขบุ๊กกิ้ง Hilton #3137710761 และตารางคอนเสิร์ต)</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" onclick="closeResetModal()">ยกเลิก</button>
+                <button type="button" class="btn-modal-confirm" onclick="confirmReset()">ยืนยันการรีเซ็ต</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <img class="hero-bg-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" alt="ชายหาดทะเลตะวันออก" onerror="this.style.display='none'">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-inner">
+            <div class="hero-top-bar">
+                <span class="date-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    5 – 7 ธันวาคม 2569 (3 วัน 2 คืน)
+                </span>
+
+                <div class="hero-actions">
+                    <button type="button" class="btn-reset-top" onclick="copyBookingNumber()" title="คัดลอกเลขบุ๊กกิ้ง Hilton">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>Hilton #3137710761</span>
+                    </button>
+                    <button type="button" class="btn-copy-main" onclick="copyItineraryText()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>คัดลอกแผนลง Note/LINE</span>
+                    </button>
+                    <button type="button" class="btn-reset-top" onclick="openResetModal()" title="รีเซ็ตข้อมูล">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                        <span>รีเซ็ต</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="hero-eyebrow">Coastal Sunset &amp; Ocean Roadtrip • Mini Music Fest 2026</p>
+            <h1 class="hero-title">ทริปจันทบุรี – ระยอง – เกาะแสมสาร</h1>
+
+            <div class="hero-meta">
+                <span class="hero-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    จุดเริ่มต้น/สิ้นสุด: เขตภาษีเจริญ กรุงเทพฯ (13.7414593, 100.4376642)
+                </span>
+                <span class="hero-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#eb8373" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    Hunna Maldivian Ep.2 (hers &amp; Ink Waruntorn)
+                </span>
+            </div>
+
+            <!-- Live Check-in Progress Bar -->
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span class="progress-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        ความคืบหน้าการเดินทาง (Live Check-in)
+                    </span>
+                    <div class="progress-stats">
+                        <span id="progress-count" class="progress-count">0 / 18 กิจกรรม</span>
+                        <span id="progress-percent" class="progress-percent">0%</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky View Tabs -->
+    <nav class="tabs-nav">
+        <div class="container">
+            <div class="tabs-scroll" id="tabs-bar">
+                <button type="button" class="tab-btn active" data-tab="all" onclick="switchTab('all')">ทั้งหมด (3 วัน)</button>
+                <button type="button" class="tab-btn" data-tab="day1" onclick="switchTab('day1')">Day 1 (5 ธ.ค.)</button>
+                <button type="button" class="tab-btn" data-tab="day2" onclick="switchTab('day2')">Day 2 (6 ธ.ค.)</button>
+                <button type="button" class="tab-btn" data-tab="day3" onclick="switchTab('day3')">Day 3 (7 ธ.ค.)</button>
+                <button type="button" class="tab-btn" data-tab="prep" onclick="switchTab('prep')">เช็กลิสต์ &amp; โน้ต</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Itinerary Days Container -->
+        <div id="itinerary-container"></div>
+
+        <!-- Checklist & Personal Notes Section -->
+        <section id="prep-section" class="prep-section">
+            <div class="section-heading">
+                <div class="section-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                </div>
+                <div>
+                    <h2>เช็กลิสต์ &amp; บันทึกโน้ตส่วนตัว (Checklist &amp; Notes)</h2>
+                    <p>รายการเตรียมตัว บุ๊กกิ้งโรงแรม Hilton Garden Inn Rayong และไลน์อัปคอนเสิร์ต</p>
+                </div>
+            </div>
+
+            <!-- Interactive Checklist Card -->
+            <div class="panel-card">
+                <div id="checklist-container" class="checklist-list"></div>
+
+                <form class="add-chk-form" onsubmit="addChecklistItem(event)">
+                    <input type="text" id="new-chk-input" class="input-field" placeholder="เพิ่มรายการเตรียมตัวใหม่... (เช่น พาวเวอร์แบงค์, แว่นกันแดด)">
+                    <button type="submit" class="btn-add-chk">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>เพิ่ม</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Personal Notes Card -->
+            <div class="panel-card">
+                <div class="notes-header">
+                    <label for="personal-notes" class="notes-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        บันทึกโน้ตส่วนตัว (Personal Notes)
+                    </label>
+                    <div class="notes-controls">
+                        <button type="button" class="btn-copy-booking" onclick="copyBookingNumber()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span>คัดลอกเลขบุ๊กกิ้ง (3137710761)</span>
+                        </button>
+                        <span id="note-status" class="notes-status">บันทึกแล้ว ✓</span>
+                    </div>
+                </div>
+                <textarea id="personal-notes" class="notes-textarea" oninput="handleNoteInput()"></textarea>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-brand">ทริปจันทบุรี – ระยอง – เกาะแสมสาร (5 – 7 ธันวาคม 2569)</span>
+            <span>Hilton Garden Inn Rayong #3137710761 • Hunna Maldivian Ep.2</span>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. COMPLETE 18-ACTIVITY ITINERARY DATA & MULTI-STOP GOOGLE MAPS ROUTES
+           ========================================================================== */
+        const ITINERARY_DAYS = [
+            {
+                dayId: 'day1',
+                badgeText: 'DAY 1',
+                badgeClass: 'badge-day1',
+                title: 'Day 1 – เสาร์ที่ 5 ธ.ค. 2569 (กทม. – จันทบุรี | นัดบ่อพลอย 11:00 น. & คอนเสิร์ต)',
+                subtitle: 'ออกเดินทาง 06:00 น. • บ่อพลอยเหล็กเพชร 11:00 น. • ซีฟู้ด • Take a Rest • Hunna Maldivian Ep.2',
+                routeLabel: 'เปิดเส้นทางรวม Day 1 บน Google Maps',
+                routeUrl: 'https://www.google.com/maps/dir/13.7414593,100.4376642/%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%9E%E0%B8%A5%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5/%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%A5%E0%B8%B8%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%B5%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5/%E0%B9%80%E0%B8%97%E0%B8%84+%E0%B8%AD%E0%B8%B0+%E0%B9%80%E0%B8%A3%E0%B8%AA%E0%B8%95%E0%B9%8C+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1+%E0%B8%A1%E0%B8%B1%E0%B8%A5%E0%B8%94%E0%B8%B5%E0%B8%9F%E0%B8%AA%E0%B9%8C+%E0%B8%9A%E0%B8%B5%E0%B8%8A+%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5',
+                items: [
+                    {
+                        id: 'd1-1',
+                        time: '06:00 - 06:15 น.',
+                        title: 'ออกเดินทางจากเขตภาษีเจริญ กรุงเทพฯ (13.7414593, 100.4376642)',
+                        category: 'เดินทาง',
+                        catClass: 'cat-travel',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+                        description: 'ออกเช้าเผื่อเวลาขับรถ ~3 ชม. 45 นาที และแวะพักปั๊มระหว่างทางไปถึงจันทบุรีทันเวลานัด 11:00 น.',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=13.7414593,100.4376642'
+                    },
+                    {
+                        id: 'd1-2',
+                        time: '11:00 - 12:30 น.',
+                        title: 'บ่อพลอยเหล็กเพชร (อ.ท่าใหม่) — กิจกรรมขุดพลอย-ร่อนพลอยตามเวลานัด 11:00 น.',
+                        category: 'กิจกรรม',
+                        catClass: 'cat-activity',
+                        gradClass: 'grad-navy-amber',
+                        imageUrl: 'https://images.unsplash.com/photo-1551122089-4e3e72477432?auto=format&fit=crop&w=800&q=80',
+                        description: 'สนุกกับกิจกรรมขุดดินและร่อนหาพลอยจริงตามเวลานัด 11:00 น. ใช้เวลาประมาณ 1 ชม. 30 นาที (เปิด 08:30 - 16:30 น.)',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%9E%E0%B8%A5%E0%B8%AD%E0%B8%A2%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+                    },
+                    {
+                        id: 'd1-3',
+                        time: '12:50 - 14:00 น.',
+                        title: 'ท่าเรือลุงหมีซีฟู้ด (ต.ตะกาดเง้า) — มื้อกลางวันอาหารทะเลสด',
+                        category: 'ร้านอาหาร',
+                        catClass: 'cat-food',
+                        gradClass: 'grad-coral-sunset',
+                        imageUrl: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80',
+                        description: 'ขับต่อจากบ่อพลอยราว 20 นาที แวะทานมื้อกลางวันอาหารทะเลสดๆ บรรยากาศริมน้ำ (เปิด 09:00 - 21:00 น.)',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%A5%E0%B8%B8%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%B5%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+                    },
+                    {
+                        id: 'd1-4',
+                        time: '14:25 - 15:25 น.',
+                        title: 'เทค อะ เรสต์ (Take a Rest) ปากน้ำแหลมสิงห์ — คาเฟ่วิวทะเลและภูเขา',
+                        category: 'คาเฟ่',
+                        catClass: 'cat-cafe',
+                        gradClass: 'grad-ocean-coral',
+                        imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+                        description: 'แวะจิบกาแฟและเครื่องดื่มเย็นๆ ชมวิวทะเลและภูเขาช่วงบ่าย (เปิด 10:00 - 20:00 น.)',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Take+a+Rest+%E0%B8%9B%E0%B8%B2%E0%B8%81%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%A1%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5'
+                    },
+                    {
+                        id: 'd1-5',
+                        time: '16:00 - 18:30 น.',
+                        title: 'เช็กอิน โรงแรม มัลดีฟส์ บีช รีสอร์ท (หาดแหลมเสด็จ)',
+                        category: 'ที่พัก',
+                        catClass: 'cat-hotel',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
+                        description: 'พักผ่อน อาบน้ำแต่งตัว และเดินเล่นโซน Food Trucks / Local Market / Fashion Show (17:30 น.) หาของทานรองท้องก่อนเข้างาน',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maldives+Beach+Resort+Chanthaburi'
+                    },
+                    {
+                        id: 'd1-6',
+                        time: '19:00 - 22:30 น.',
+                        title: 'คอนเสิร์ต Hunna Maldivian Ep.2 — ตารางโชว์ริมหาด',
+                        category: 'คอนเสิร์ต',
+                        catClass: 'cat-concert',
+                        gradClass: 'grad-coral-sunset',
+                        imageUrl: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80',
+                        description: 'ตารางโชว์: 19:00 hers | 20:00 Fire Show | 20:30 DJ JJ Cool | 21:00 INK WARUNTORN | 22:00 After Party',
+                        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maldives+Beach+Resort+Chanthaburi'
+                    }
+                ]
+            },
+            {
+                dayId: 'day2',
+                badgeText: 'DAY 2',
+                badgeClass: 'badge-day2',
+                title: 'Day 2 – อาทิตย์ที่ 6 ธ.ค. 2569 (จันทบุรี – ระยอง)',
+                subtitle: 'คาเฟ่เช้า • เนินนางพญา • ซีฟู้ดริมหาด • สวนพฤกษศาสตร์ระยอง • Hilton Garden Inn Rayong',
+                routeLabel: 'เปิดเส้นทางรวม Day 2 บน Google Maps',
+                routeUrl: 'https://www.google.com/maps/dir/%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%A1+%E0%B8%A1%E0%B8%B1%E0%B8%A5%E0%B8%94%E0%B8%B5%E0%B8%9F%E0%B8%AA%E0%B9%8C+%E0%B8%9A%E0%B8%B5%E0%B8%8A+%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%97+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5/%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B8%B0+%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88+%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%A7+%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5/%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%8A%E0%B8%A1%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B8%B2%E0%B8%87%E0%B8%9E%E0%B8%8D%E0%B8%B2/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B8%AA%E0%B8%A7%E0%B8%A2%E0%B8%8B%E0%B8%B5%E0%B8%9F%E0%B8%B9%E0%B9%89%E0%B8%94+%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%A1%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C/%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%9E%E0%B8%A4%E0%B8%81%E0%B8%A9%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87/%E0%B8%AE%E0%B8%B4%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%99+%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%99+%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B9%8C+%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87',
+                items: [
+                    {
+                        id: 'd2-1',
+                        time: '10:00 - 10:30 น.',
+                        title: 'ทานมื้อเช้า & เช็กเอาต์ โรงแรม มัลดีฟส์ บีช รีสอร์ท',
+                        category: 'ที่พัก',
+                        catClass: 'cat-hotel',
+                        gradClass: 'grad-ocean-coral',
+                        imageUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
+                        description: 'ตื่นสายพักผ่อนเต็มที่ ทานมื้อเช้าที่โรงแรม และเช็กเอาต์ออกเดินทางเลียบชายฝั่งมุ่งหน้าสู่ระยอง',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAXj2HSV4AzER9criVmitojQ'
+                    },
+                    {
+                        id: 'd2-2',
+                        time: '10:35 - 11:15 น.',
+                        title: 'คาเมะ คาเฟ่ (Kame Cafe) หาดเจ้าหลาว — กาแฟยามเช้าใกล้ที่พัก',
+                        category: 'คาเฟ่',
+                        catClass: 'cat-cafe',
+                        gradClass: 'grad-coral-sunset',
+                        imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
+                        description: 'แวะจิบกาแฟยามเช้าใกล้ที่พัก บรรยากาศอบอุ่นมินิมอล (เปิด 08:00 - 20:00 น.)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJv7-TguB5AzERIcdvqkcnLEo'
+                    },
+                    {
+                        id: 'd2-3',
+                        time: '11:30 - 11:55 น.',
+                        title: 'จุดชมวิวเนินนางพญา — ถ่ายรูปวิวถนนโค้งเลียบทะเล',
+                        category: 'กิจกรรม',
+                        catClass: 'cat-activity',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80',
+                        description: 'แวะถ่ายรูปวิวถนนโค้งเลียบทะเลเฉลิมบูรพาชลทิตก่อนเดินทางเข้าสู่จังหวัดระยอง',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZyVZ2nt3AzERr6g1y4MsV4g'
+                    },
+                    {
+                        id: 'd2-4',
+                        time: '12:45 - 14:00 น.',
+                        title: 'ร้านทะเลสวยซีฟู้ด หาดแหลมแม่พิมพ์ — มื้อกลางวันริมหาด',
+                        category: 'ร้านอาหาร',
+                        catClass: 'cat-food',
+                        gradClass: 'grad-coral-sunset',
+                        imageUrl: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+                        description: 'มื้อกลางวันริมทะเล อาหารทะเลสดใหม่บรรยากาศสบายๆ ริมหาดแหลมแม่พิมพ์ (เปิด 09:00 - 21:00 น.)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZzrqsvQNAzERWK0aloc7uRM'
+                    },
+                    {
+                        id: 'd2-5',
+                        time: '14:15 - 16:15 น.',
+                        title: 'สวนพฤกษศาสตร์ระยอง (อ.แกลง) — เดินสะพานไม้ ปั่นจักรยาน หรือล่องเรือชมป่าเสม็ดพันปี',
+                        category: 'กิจกรรม',
+                        catClass: 'cat-activity',
+                        gradClass: 'grad-navy-amber',
+                        imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+                        description: 'มีเวลาเดินชมธรรมชาติบนสะพานไม้ ปั่นจักรยาน หรือล่องเรือชมพื้นที่ชุ่มน้ำและป่าเสม็ดพันปีได้เต็มอิ่ม 2 ชม. เต็ม (เปิด 08:30 - 16:30 น.)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZYVO9DoPAzER9UJL2lXpHiU'
+                    },
+                    {
+                        id: 'd2-6',
+                        time: '17:00 น. เป็นต้นไป',
+                        title: 'เช็กอิน Hilton Garden Inn Rayong (Confirmation: 3137710761) & ทานมื้อเย็นในตัวเมืองระยอง',
+                        category: 'ที่พัก',
+                        catClass: 'cat-hotel',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+                        description: 'พักผ่อนคืนที่ 2 (ห้องพักไม่รวมอาหารเช้า) & ทานมื้อเย็นในตัวเมืองระยอง สะดวกสบายใกล้แหล่งช้อปปิ้งและร้านอาหาร',
+                        bookingNumber: '3137710761',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsZCG_WP8AjERKBOnSLqpDV8'
+                    }
+                ]
+            },
+            {
+                dayId: 'day3',
+                badgeText: 'DAY 3',
+                badgeClass: 'badge-day3',
+                title: 'Day 3 – จันทร์ที่ 7 ธ.ค. 2569 (ระยอง – แสมสาร – ชลบุรี – กทม.)',
+                subtitle: 'เช็กเอาต์ 09:15 น. (ไม่รวมมื้อเช้า) • รับคิวเรือ 10:25 น. • เข้าท่ากาแฟ (Brunch) • เกาะแสมสาร • ร้านป้าแดงลาบอุบล 1',
+                routeLabel: 'เปิดเส้นทางรวม Day 3 บน Google Maps',
+                routeUrl: 'https://www.google.com/maps/dir/%E0%B8%AE%E0%B8%B4%E0%B8%A5%E0%B8%95%E0%B8%B1%E0%B8%99+%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%94%E0%B8%99+%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%99%E0%B9%8C+%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87/%E0%B8%9E%E0%B8%B4%E0%B8%9E%E0%B8%B4%E0%B8%98%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B9%84%E0%B8%97%E0%B8%A2/%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%A5%E0%B8%B2%E0%B8%9A%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5+1+%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%B3%E0%B8%A3%E0%B8%B1%E0%B8%9A/13.7414593,100.4376642',
+                items: [
+                    {
+                        id: 'd3-1',
+                        time: '09:15 - 09:30 น.',
+                        title: 'เช็กเอาต์ออกจาก Hilton Garden Inn Rayong (Confirmation: 3137710761)',
+                        category: 'ที่พัก',
+                        catClass: 'cat-hotel',
+                        gradClass: 'grad-navy-amber',
+                        imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+                        description: 'ห้องพักไม่รวมอาหารเช้า (Room Only) ออกเดินทางมุ่งหน้าแสมสาร (หรือแวะทานมื้อเช้าเบาๆ ในตัวเมืองระยองก่อนออกเดินทาง ใช้เวลาขับรถประมาณ 50 นาที)',
+                        bookingNumber: '3137710761',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsZCG_WP8AjERKBOnSLqpDV8'
+                    },
+                    {
+                        id: 'd3-2',
+                        time: '10:25 - 10:50 น.',
+                        title: 'พิพิธภัณฑ์ธรรมชาติวิทยาเกาะและทะเลไทย (แสมสาร อ.สัตหีบ) — รับบัตรคิวและซื้อตั๋วเรือข้ามเกาะแสมสารรอบ 13:00 น.',
+                        category: 'กิจกรรม',
+                        catClass: 'cat-activity',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+                        description: 'ไปถึงช่วงสายเพื่อรับบัตรคิวและซื้อตั๋วเรือข้ามเกาะแสมสารรอบ 13:00 น. ให้เรียบร้อยก่อน (เตรียมบัตรประชาชนตัวจริง)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrcPD0-yKAjERhULYCzV_pbM'
+                    },
+                    {
+                        id: 'd3-3',
+                        time: '10:55 - 12:35 น.',
+                        title: 'เข้าท่ากาแฟ & ทานมื้อเช้าควบมื้อกลางวัน (Brunch) โซนแสมสาร',
+                        category: 'คาเฟ่',
+                        catClass: 'cat-cafe',
+                        gradClass: 'grad-ocean-coral',
+                        imageUrl: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80',
+                        description: 'จิบกาแฟริมทะเลและทานอาหารให้อิ่มก่อนลงเรือ (เนื่องจากบนเกาะไม่มีร้านอาหารตามสั่ง • เปิด 07:30 - 19:00 น.)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmeeDHgCLAjERKPEDhjc1k88'
+                    },
+                    {
+                        id: 'd3-4',
+                        time: '12:40 - 15:50 น.',
+                        title: 'เกาะแสมสาร (ขึ้นเรือที่พิพิธภัณฑ์ธรรมชาติวิทยาเกาะและทะเลไทย)',
+                        category: 'กิจกรรม',
+                        catClass: 'cat-activity',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+                        description: 'รอบเรือไป 13:00 น. / กลับฝั่ง 15:30 น. และเผื่อเวลาล้างตัวเปลี่ยนชุดถึง 16:10 น.',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJrcPD0-yKAjERhULYCzV_pbM'
+                    },
+                    {
+                        id: 'd3-5',
+                        time: '17:25 - 18:30 น.',
+                        title: 'ร้านป้าแดงลาบอุบล 1 ต้นตำรับ (ซอยบ้านสวน-เศรษฐกิจ 24 อ.เมืองชลบุรี)',
+                        category: 'ร้านอาหาร',
+                        catClass: 'cat-food',
+                        gradClass: 'grad-coral-sunset',
+                        imageUrl: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+                        description: 'แวะทานมื้อเย็นขากลับเข้ากรุงเทพฯ อาหารอีสานต้นตำรับรสเด็ด (เปิด 11:00 - 23:30 น.)',
+                        mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJFza6qoI1HTERxcwaWuKRgAk'
+                    },
+                    {
+                        id: 'd3-6',
+                        time: '18:30 - 19:50 น.',
+                        title: 'เดินทางกลับถึงเขตภาษีเจริญ กรุงเทพฯ (13.7414593, 100.4376642) โดยสวัสดิภาพ',
+                        category: 'เดินทาง',
+                        catClass: 'cat-travel',
+                        gradClass: 'grad-ocean-navy',
+                        imageUrl: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80',
+                        description: 'ขับรถกลับจากร้านป้าแดงลาบอุบล 1 มุ่งหน้าสู่เขตภาษีเจริญ กรุงเทพฯ ใช้เวลาประมาณ 1 ชม. 20 นาที จบทริปโดยสวัสดิภาพ',
+                        mapsUrl: 'https://www.google.com/maps/dir/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%A5%E0%B8%B2%E0%B8%9A%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5+1+%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%B3%E0%B8%A3%E0%B8%B1%E0%B8%9A/13.7414593,100.4376642'
+                    }
+                ]
+            }
+        ];
+
+        const INITIAL_CHECKLIST = [
+            { id: 'chk-0', text: 'นัดขุดพลอยที่ บ่อพลอยเหล็กเพชร เวลา 11:00 น. (ออกเดินทางจาก กทม. 06:00 น.)', checked: true },
+            { id: 'chk-1', text: 'จองที่พักคืนที่ 1 (5 ธ.ค.): โรงแรม มัลดีฟส์ บีช รีสอร์ท (งาน Hunna Maldivian Ep.2)', checked: false },
+            { id: 'chk-2', text: 'จองที่พักคืนที่ 2 (6 ธ.ค.): Hilton Garden Inn Rayong — Confirmation #3137710761 (Room Only ไม่มีมื้อเช้า)', checked: true },
+            { id: 'chk-3', text: 'รับคิวตั๋วเรือเกาะแสมสารที่พิพิธภัณฑ์ฯ เวลา 10:25 น. (เตรียมบัตรประชาชนตัวจริง)', checked: false },
+            { id: 'chk-4', text: 'เตรียมชุดว่ายน้ำ/ผ้าเช็ดตัว/ครีมกันแดด สำหรับข้ามเกาะแสมสาร (รอบเรือ 13:00 - 15:30 น.)', checked: false },
+            { id: 'chk-5', text: 'เตรียมตัวดูคอนเสิร์ตวง hers (19:00 น.) & อิ้งค์ วรันธร (21:00 น.)', checked: false }
+        ];
+
+        const INITIAL_NOTES = 'นัดบ่อพลอยเหล็กเพชร: เสาร์ 5 ธ.ค. เวลา 11:00 น. (ออกเดินทางจาก กทม. 06:00 น.)\nHilton Garden Inn Rayong Confirmation Number: 3137710761 (ห้องพักไม่รวมอาหารเช้า / Room Only)\nรับคิวตั๋วเรือเกาะแสมสาร: จันทร์ 7 ธ.ค. เวลา 10:25 น. ที่พิพิธภัณฑ์ธรรมชาติวิทยาเกาะและทะเลไทย แล้วทาน Brunch ที่เข้าท่ากาแฟ\nงาน Hunna Maldivian Ep.2 @ Maldives Beach Resort: 19:00 hers | 20:00 Fire Show | 20:30 DJ JJ Cool | 21:00 Ink Waruntorn | 22:00 After Party';
+
+        /* ==========================================================================
+           2. SAFE IN-MEMORY + LOCALSTORAGE STATE (SANDBOX-PROOF)
+           ========================================================================== */
+        const STORAGE_KEY = 'trip_chan_rayong_samaesan_2569_v5';
+        let appState = {
+            activeTab: 'all',
+            completed: {},
+            checklist: JSON.parse(JSON.stringify(INITIAL_CHECKLIST)),
+            notes: INITIAL_NOTES
+        };
+
+        function loadSavedState() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    if (parsed.completed && typeof parsed.completed === 'object') {
+                        appState.completed = parsed.completed;
+                    }
+                    if (Array.isArray(parsed.checklist)) {
+                        appState.checklist = parsed.checklist;
+                    }
+                    if (typeof parsed.notes === 'string') {
+                        appState.notes = parsed.notes;
+                    }
+                }
+            } catch (err) {
+                // Fallback safely to in-memory state if localStorage is restricted
+            }
+        }
+
+        function persistState() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    completed: appState.completed,
+                    checklist: appState.checklist,
+                    notes: appState.notes
+                }));
+            } catch (err) {
+                // Ignore SecurityError in strict iframe environments
+            }
+        }
+
+        /* ==========================================================================
+           3. RENDERING FUNCTIONS
+           ========================================================================== */
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-container');
+            if (!container) return;
+
+            const days = appState.activeTab === 'all'
+                ? ITINERARY_DAYS
+                : ITINERARY_DAYS.filter(d => d.dayId === appState.activeTab);
+
+            let html = '';
+
+            days.forEach(day => {
+                html += `
+                    <section class="day-section">
+                        <div class="day-header-card">
+                            <div>
+                                <div class="day-badge-row">
+                                    <span class="day-badge ${day.badgeClass}">${day.badgeText}</span>
+                                    <h2 class="day-title">${escapeHTML(day.title)}</h2>
+                                </div>
+                                <p class="day-subtitle">${escapeHTML(day.subtitle)}</p>
+                            </div>
+                            <a href="${day.routeUrl}" target="_blank" rel="noopener noreferrer" class="btn-day-route">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+                                <span>${escapeHTML(day.routeLabel)}</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                        <div class="timeline-list">
+                `;
+
+                day.items.forEach(item => {
+                    const isDone = !!appState.completed[item.id];
+                    html += `
+                        <div class="timeline-row">
+                            <button type="button" class="timeline-node ${isDone ? 'checked' : ''}" onclick="toggleActivity('${item.id}')" aria-label="เช็กอิน ${escapeHTML(item.title)}">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+
+                            <article class="activity-card ${isDone ? 'is-done' : ''}">
+                                <div class="card-media ${item.gradClass}">
+                                    <div class="media-fallback-banner">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                        <span>${escapeHTML(item.category)}</span>
+                                    </div>
+                                    <img src="${item.imageUrl}" alt="${escapeHTML(item.title)}" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+
+                                <div class="card-body">
+                                    <div>
+                                        <div class="card-meta-top">
+                                            <span class="time-tag">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                                ${escapeHTML(item.time)}
+                                            </span>
+                                            <span class="cat-tag ${item.catClass}">${escapeHTML(item.category)}</span>
+                                        </div>
+
+                                        <h3 class="activity-title" onclick="toggleActivity('${item.id}')">${escapeHTML(item.title)}</h3>
+                                        <p class="activity-desc">${escapeHTML(item.description)}</p>
+                                        ${item.bookingNumber ? `
+                                            <div class="booking-pill">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                                <span>Confirmation Number: ${escapeHTML(item.bookingNumber)}</span>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+
+                                    <div class="card-footer">
+                                        <label class="checkin-label ${isDone ? 'is-checked' : ''}">
+                                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleActivity('${item.id}')">
+                                            <span>${isDone ? 'เช็กอินเรียบร้อยแล้ว' : 'ติ๊กเช็กอิน'}</span>
+                                        </label>
+
+                                        ${item.mapsUrl ? `
+                                            <a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                                <span>เปิดใน Google Maps</span>
+                                            </a>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            if (!container) return;
+
+            if (appState.checklist.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#64748b;font-size:0.88rem;padding:12px 0;">ยังไม่มีรายการเตรียมตัว สามารถเพิ่มรายการใหม่ได้ด้านล่าง</p>';
+                return;
+            }
+
+            container.innerHTML = appState.checklist.map(item => `
+                <div class="checklist-row ${item.checked ? 'is-checked' : ''}">
+                    <label>
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleChecklist('${item.id}')">
+                        <span>${escapeHTML(item.text)}</span>
+                    </label>
+                    <button type="button" class="btn-del-chk" onclick="removeChecklist('${item.id}')" title="ลบรายการนี้">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function updateProgress() {
+            let total = 0;
+            let done = 0;
+            ITINERARY_DAYS.forEach(day => {
+                day.items.forEach(item => {
+                    total++;
+                    if (appState.completed[item.id]) done++;
+                });
+            });
+
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            const countEl = document.getElementById('progress-count');
+            const pctEl = document.getElementById('progress-percent');
+            const fillEl = document.getElementById('progress-fill');
+
+            if (countEl) countEl.textContent = `${done} / ${total} กิจกรรม`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        }
+
+        function updateTabLayout() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === appState.activeTab) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const itinEl = document.getElementById('itinerary-container');
+            const prepEl = document.getElementById('prep-section');
+
+            if (appState.activeTab === 'prep') {
+                itinEl.classList.add('hidden');
+                prepEl.classList.remove('hidden');
+            } else if (appState.activeTab === 'all') {
+                itinEl.classList.remove('hidden');
+                prepEl.classList.remove('hidden');
+            } else {
+                itinEl.classList.remove('hidden');
+                prepEl.classList.add('hidden');
+            }
+        }
+
+        function renderAll() {
+            renderItinerary();
+            renderChecklist();
+            const notesEl = document.getElementById('personal-notes');
+            if (notesEl) notesEl.value = appState.notes;
+            updateProgress();
+            updateTabLayout();
+        }
+
+        /* ==========================================================================
+           4. INTERACTIVE USER ACTIONS & CLIPBOARD HELPER
+           ========================================================================== */
+        function copyToClipboardSafe(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกได้ กรุณาลองใหม่อีกครั้ง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyBookingNumber() {
+            copyToClipboardSafe('3137710761', 'คัดลอกเลขบุ๊กกิ้ง 3137710761 เรียบร้อยแล้ว!');
+        }
+
+        function switchTab(tabName) {
+            appState.activeTab = tabName;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleActivity(id) {
+            appState.completed[id] = !appState.completed[id];
+            persistState();
+            renderItinerary();
+            updateProgress();
+            if (appState.completed[id]) {
+                showToast('เช็กอินกิจกรรมเรียบร้อยแล้ว!');
+            }
+        }
+
+        function toggleChecklist(id) {
+            const found = appState.checklist.find(c => c.id === id);
+            if (found) {
+                found.checked = !found.checked;
+                persistState();
+                renderChecklist();
+            }
+        }
+
+        function addChecklistItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-chk-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appState.checklist.push({
+                id: 'chk-' + Date.now(),
+                text: text,
+                checked: false
+            });
+            input.value = '';
+            persistState();
+            renderChecklist();
+            showToast('เพิ่มรายการเตรียมตัวใหม่แล้ว');
+        }
+
+        function removeChecklist(id) {
+            appState.checklist = appState.checklist.filter(c => c.id !== id);
+            persistState();
+            renderChecklist();
+        }
+
+        let noteSaveTimer = null;
+        function handleNoteInput() {
+            const notesEl = document.getElementById('personal-notes');
+            const statusEl = document.getElementById('note-status');
+            appState.notes = notesEl.value;
+            if (statusEl) statusEl.textContent = 'กำลังบันทึก...';
+
+            clearTimeout(noteSaveTimer);
+            noteSaveTimer = setTimeout(() => {
+                persistState();
+                if (statusEl) statusEl.textContent = 'บันทึกแล้ว ✓';
+            }, 350);
+        }
+
+        function copyItineraryText() {
+            const lines = [
+                'ทริปจันทบุรี – ระยอง – เกาะแสมสาร (3 วัน 2 คืน)',
+                'วันที่ 5 – 7 ธันวาคม 2569 (เสาร์ – จันทร์)',
+                'จุดเริ่มต้น/สิ้นสุด: เขตภาษีเจริญ กรุงเทพฯ (13.7414593, 100.4376642)',
+                ''
+            ];
+
+            ITINERARY_DAYS.forEach(day => {
+                lines.push('====================================');
+                lines.push(day.title);
+                lines.push('====================================');
+                day.items.forEach(item => {
+                    const mark = appState.completed[item.id] ? '[x]' : '[ ]';
+                    lines.push(`${mark} ${item.time} | ${item.title}`);
+                    lines.push(`    - ${item.description}`);
+                });
+                lines.push('');
+            });
+
+            lines.push('====================================');
+            lines.push('เช็กลิสต์เตรียมตัว & บันทึกโน้ต');
+            lines.push('====================================');
+            appState.checklist.forEach(c => {
+                const mark = c.checked ? '[x]' : '[ ]';
+                lines.push(`${mark} ${c.text}`);
+            });
+
+            if (appState.notes.trim()) {
+                lines.push('\nบันทึกเพิ่มเติม:');
+                lines.push(appState.notes.trim());
+            }
+
+            copyToClipboardSafe(lines.join('\n'), 'คัดลอกแผนลงคลิปบอร์ดแล้ว พร้อมวางใน Note/LINE!');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('open');
+        }
+
+        function confirmReset() {
+            try {
+                window.localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+
+            appState = {
+                activeTab: 'all',
+                completed: {},
+                checklist: JSON.parse(JSON.stringify(INITIAL_CHECKLIST)),
+                notes: INITIAL_NOTES
+            };
+            closeResetModal();
+            renderAll();
+            showToast('รีเซ็ตข้อมูลทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        function showToast(message) {
+            const wrap = document.getElementById('toast-container');
+            if (!wrap) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast-item';
+            toast.innerHTML = `
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#eb8373" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>${escapeHTML(message)}</span>
+            `;
+            wrap.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2400);
+        }
+
+        /* ==========================================================================
+           5. IMMEDIATE INITIALIZATION
+           ========================================================================== */
+        function initApp() {
+            loadSavedState();
+            renderAll();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
